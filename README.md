@@ -6,6 +6,7 @@ A user interface with authentication to manage your job applications.
 - [Dependencies](#dependencies)
 - [Usage](#usage)
 - [Features](#features)
+- [Showcase](#showcase)
 
 ## System Architecture
 - Software design: Model-View-Controller (MVC)
