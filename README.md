@@ -64,3 +64,15 @@ erDiagram
 ### Pagination
 - The pagination component displays a maximum of 5 entries per page to reduce scrolling.
 - Applying a filter will automatically shift the pagination back to the first page.
+
+## Showcase
+### Creating and viewing a job entry
+https://github.com/user-attachments/assets/a6eb6303-9745-412e-b759-396d99435d70
+### Updating a job entry
+https://github.com/user-attachments/assets/9b927da9-5823-4949-bbae-568d230d96b6
+### Deleting a job entry
+https://github.com/user-attachments/assets/14307c41-5844-4dc5-80c2-b205b5c07849
+### Setting a search filter
+https://github.com/user-attachments/assets/676bb6ea-82d1-4761-b118-a55d206793d1
+### Sorting and pagination
+https://github.com/user-attachments/assets/9cecfbd7-96cc-4641-9952-b0e6476b6492
