@@ -4,6 +4,7 @@ A user interface with authentication to manage your job applications.
 ## Table of contents
 - [System Architecture](#system-architecture)
 - [Dependencies](#dependencies)
+- [Setup](#setup)
 - [Usage](#usage)
 - [Features](#features)
 - [Showcase](#showcase)
@@ -46,11 +47,28 @@ erDiagram
 - JSON web tokens (JWT).
 - bcrypt for hashing.
 
+## Setup
+### Backend
+1. Ensure you are at the root folder.
+2. Install dependencies: `npm install`
+3. Using MongoDB Compass, create a database `job-tracker-example`, and create 2 collections `jobs` and `users`. Inside the collection, click the green **Add Data** button and import `job_tracker_example.jobs.json` and `job_tracker_example.users.json` files respectively.
+4. Run the server: `node server.js`
+
+### Frontend
+1. Open a new terminal, and navigate to the frontend folder: `cd client`
+2. Install dependencies: `npm install`
+3. Run vite: `npm run dev`
+
 ## Usage
 ### Register
 - All users must register an account to use the application. An alert will be shown to indicate a successful registration.
 ### Login
 - Simple login page interface with JWT for session token and bcrypt for password comparison.
+
+| Sample email | Sample password |
+| -------- | -------- |
+| admin@test.com | admin |
+
 ### Dashboard
 - Displays the logged in user on the top right of the navigation bar
 - Displays jobs saved into MongoDB belonging to the logged in user.
