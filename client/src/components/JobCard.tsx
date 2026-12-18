@@ -7,6 +7,7 @@ type JobCardItem = {
   company: string;
   type: "Full Time" | "Part Time" | "Internship" | "Contract";
   status: "Applied" | "Interviewing" | "Accepted" | "Rejected";
+  location: string;
   notes: string;
   createdAt: string;
   updatedAt: string;
@@ -31,9 +32,12 @@ function JobCard({ entry, onDeleteJob }: Props) {
               Updated: {entry?.updatedAt}
             </small>
           </section>
-          <p className="card-text fs-5">
-            Type: {entry?.type} | Current status: {entry?.status}
-          </p>
+          <div className="d-flex flex-wrap gap-2 my-2">
+            <span className="badge bg-secondary">🏷️ {entry?.type}</span>
+            <span className="badge bg-primary">⏳ {entry?.status}</span>
+            <span className="badge bg-light text-dark border">📅 Applied: </span>
+            <span className="badge bg-light text-dark border">📍{entry?.location}</span>
+          </div>
           <Accordion entryId={entry._id}>{entry.notes}</Accordion>
           <UpdateOffcanvas buttonLabel="Update" currentEntry={entry} />
           <button
