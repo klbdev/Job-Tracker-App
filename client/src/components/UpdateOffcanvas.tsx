@@ -95,6 +95,13 @@ function UpdateOffcanvas({ buttonLabel, currentEntry }: Props) {
               defaultValue={currentEntry.status}
               maxWidth="250"
             />
+            <TextInput
+              label="📍"
+              name="location"
+              placeholder="Location"
+              required={false}
+              defaultValue={currentEntry.location}
+            />
             <Textarea
               label="📓"
               name="notes"
