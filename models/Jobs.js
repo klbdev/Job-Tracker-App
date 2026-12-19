@@ -13,6 +13,7 @@ const jobsSchema = new mongoose.Schema(
       type: String,
       enum: ["Applied", "Interviewing", "Accepted", "Rejected"],
     },
+    location: { type: String },
     notes: { type: String },
   },
   { timestamps: true },
