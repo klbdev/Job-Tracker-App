@@ -78,6 +78,12 @@ function JobInsertCard() {
                 maxWidth="250"
               />
             </div>
+            <TextInput
+              label="📍"
+              name="location"
+              placeholder="Location"
+              required={false}
+            />
             <Textarea
               label="📓"
               name="notes"

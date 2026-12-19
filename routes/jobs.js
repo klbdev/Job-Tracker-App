@@ -46,9 +46,9 @@ router.post("/", async (req, res) => {
       process.env.JWT_SECRET || "a",
     );
 
-    const { role, company, type, status, notes } = req.body;
+    const { role, company, type, status, location, notes } = req.body;
     // Insert into mongoose
-    await Jobs.insertOne({ userId: credentials.id, role, company, type, status, notes });
+    await Jobs.insertOne({ userId: credentials.id, role, company, type, status, location, notes });
     return res.status(201).json({ message: "Job inserted successfully" });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -58,12 +58,6 @@ router.post("/", async (req, res) => {
 // PATCH: update job
 router.patch("/:_id", async (req, res) => {
   try {
-    // get payload from JWT
-    const credentials = jwt.verify(
-      req.headers.authorization,
-      process.env.JWT_SECRET || "a",
-    );
-    
     // Update mongoose
     await Jobs.updateOne({ _id: req.params._id }, { $set: req.body });
     return res.status(200).json({ message: "Job updated successfully." });
@@ -75,12 +69,6 @@ router.patch("/:_id", async (req, res) => {
 // DELETE: delete job
 router.delete("/:_id", async (req, res) => {
   try {
-    // get payload from JWT
-    const credentials = jwt.verify(
-      req.headers.authorization,
-      process.env.JWT_SECRET || "a",
-    );
-
     // Delete from mongoose
     await Jobs.deleteOne({ _id: req.params._id });
     return res.status(200).json({ message: "Job deleted successfully." });
