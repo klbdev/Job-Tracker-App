@@ -103,7 +103,8 @@ function UpdateOffcanvas({ buttonLabel, currentEntry }: Props) {
               label="📅 Applied On"
               name="dateApplied"
               required={true}
-              defaultValue={currentEntry.dateApplied}
+              // <input type="date"> strictly requires a "YYYY-MM-DD" string for defaultValue
+              defaultValue={new Date(currentEntry.dateApplied).toLocaleDateString("en-CA")}
               maxWidth="250"
             />
             <TextInput
