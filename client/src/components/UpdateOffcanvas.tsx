@@ -2,6 +2,7 @@ import TextInput from "./TextInput";
 import Textarea from "./Textarea";
 import Select from "./Select";
 import { type JobCardItem } from "./JobCard";
+import DateInput from "./DateInput";
 
 interface Props {
   buttonLabel: string;
@@ -15,14 +16,17 @@ function UpdateOffcanvas({ buttonLabel, currentEntry }: Props) {
     const updatedValues = Object.fromEntries(updatedData.entries());
 
     try {
-      const response = await fetch(`http://localhost:3000/api/jobs/${currentEntry._id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: sessionStorage.getItem("token") || "",
+      const response = await fetch(
+        `http://localhost:3000/api/jobs/${currentEntry._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: sessionStorage.getItem("token") || "",
+          },
+          body: JSON.stringify(updatedValues),
         },
-        body: JSON.stringify(updatedValues),
-      });
+      );
 
       const data = await response.json();
       if (response.ok) {
@@ -93,6 +97,14 @@ function UpdateOffcanvas({ buttonLabel, currentEntry }: Props) {
               name="status"
               options={["Applied", "Interviewing", "Accepted", "Rejected"]}
               defaultValue={currentEntry.status}
+              maxWidth="250"
+            />
+            <DateInput
+              label="📅 Applied On"
+              name="dateApplied"
+              required={true}
+              // <input type="date"> strictly requires a "YYYY-MM-DD" string for defaultValue
+              defaultValue={new Date(currentEntry.dateApplied).toLocaleDateString("en-CA")}
               maxWidth="250"
             />
             <TextInput

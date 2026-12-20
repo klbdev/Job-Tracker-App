@@ -3,6 +3,7 @@ import Select from "./Select";
 import Textarea from "./Textarea";
 import Alert, { type AlertTypes } from "../components/Alert";
 import { useState } from "react";
+import DateInput from "./DateInput";
 
 function JobInsertCard() {
   const [alert, setAlert] = useState<AlertTypes>(null);
@@ -62,7 +63,7 @@ function JobInsertCard() {
               required={true}
             />
 
-            <div className="d-flex w-50 justify-content-between">
+            <div className="d-flex flex-wrap align-items-center gap-2">
               <Select
                 label="🏷️"
                 name="type"
@@ -75,6 +76,12 @@ function JobInsertCard() {
                 name="status"
                 options={["Applied", "Interviewing", "Accepted", "Rejected"]}
                 defaultValue="Applied"
+                maxWidth="250"
+              />
+              <DateInput
+                label="📅 Applied On"
+                name="dateApplied"
+                required={true}
                 maxWidth="250"
               />
             </div>

@@ -7,6 +7,7 @@ type JobCardItem = {
   company: string;
   type: "Full Time" | "Part Time" | "Internship" | "Contract";
   status: "Applied" | "Interviewing" | "Accepted" | "Rejected";
+  dateApplied: string;
   location: string;
   notes: string;
   createdAt: string;
@@ -35,7 +36,8 @@ function JobCard({ entry, onDeleteJob }: Props) {
           <div className="d-flex flex-wrap gap-2 my-2">
             <span className="badge bg-secondary">🏷️ {entry?.type}</span>
             <span className="badge bg-primary">⏳ {entry?.status}</span>
-            <span className="badge bg-light text-dark border">📅 Applied: </span>
+            {/* displays the date applied in DD-MM-YYYY format */}
+            <span className="badge bg-light text-dark border">📅 Applied On: {new Date(entry.dateApplied).toLocaleDateString("en-GB")} </span>
             <span className="badge bg-light text-dark border">📍{entry?.location}</span>
           </div>
           <Accordion entryId={entry._id}>{entry.notes}</Accordion>

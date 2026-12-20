@@ -46,9 +46,9 @@ router.post("/", async (req, res) => {
       process.env.JWT_SECRET || "a",
     );
 
-    const { role, company, type, status, location, notes } = req.body;
+    const { role, company, type, status, dateApplied, location, notes } = req.body;
     // Insert into mongoose
-    await Jobs.insertOne({ userId: credentials.id, role, company, type, status, location, notes });
+    await Jobs.insertOne({ userId: credentials.id, role, company, type, status, dateApplied, location, notes });
     return res.status(201).json({ message: "Job inserted successfully" });
   } catch (err) {
     res.status(500).json({ message: err.message });
