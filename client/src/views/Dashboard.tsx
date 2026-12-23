@@ -89,7 +89,7 @@ function Dashboard() {
             onDeleteJob={deleteJob}
           />
         </div>
-        <div className="m-2 p-3 card w-25" style={{ height: "430px" }}>
+        <div className="m-2 p-3 card w-25 align-self-start">
           <JobFilter onApplyFilters={setFilters} />
         </div>
       </section>
