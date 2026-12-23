@@ -1,5 +1,5 @@
 type Filters = {
-  sortBy: "createdAt" | "updatedAt";
+  sortBy: "createdAt" | "updatedAt" | "dateApplied";
   orderBy: "1" | "-1";
   employmentType?: "Full Time" | "Part Time" | "Internship" | "Contract";
   status?: "Applied" | "Interviewing" | "Accepted" | "Rejected";
@@ -26,6 +26,7 @@ function JobFilter({ onApplyFilters }: Props) {
           <select name="sortBy" className="form-select">
             <option value="createdAt">Date Created</option>
             <option value="updatedAt">Date Updated</option>
+            <option value="dateApplied">Date Applied</option>
           </select>
         </fieldset>
 
