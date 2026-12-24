@@ -3,6 +3,15 @@ const router = express.Router();
 const Jobs = require("../models/Jobs");
 const jwt = require("jsonwebtoken");
 
+// This helper function returns the date n days ago from today.
+const daysAgo = (n) => {
+  const date = new Date();
+  // date.setDate(): sets the day of the month
+  // date.getDate(): gets the day of the month
+  date.setDate(date.getDate() - n);
+  return date;
+};
+
 // GET: display jobs
 router.get("/", async (req, res) => {
   try {
@@ -13,15 +22,34 @@ router.get("/", async (req, res) => {
     );
 
     // unpack query parameters (for filter)
-    const { sortBy, orderBy, employmentType, status } = req.query;
+    const { sortBy, orderBy, employmentType, status, timeframe } = req.query;
     const findQuery = {
       userId: credentials.id,
     };
+
+    // employmentType & status may be undefined, omit as necessary.
     if (employmentType) {
       findQuery.type = employmentType;
     }
     if (status) {
       findQuery.status = status;
+    }
+
+    // timeframe filter check
+    switch (timeframe) {
+      case "last7d":
+        findQuery.dateApplied = { $gte: daysAgo(7) };
+        break;
+      case "last30d":
+        findQuery.dateApplied = { $gte: daysAgo(30) };
+        break;
+      case "followUp14d":
+        findQuery.dateApplied = { $lte: daysAgo(14) };
+        findQuery.status = "Applied";
+        break;
+      case "allTime":
+      default:
+        break;
     }
 
     // Query mongoose
@@ -46,9 +74,19 @@ router.post("/", async (req, res) => {
       process.env.JWT_SECRET || "a",
     );
 
-    const { role, company, type, status, dateApplied, location, notes } = req.body;
+    const { role, company, type, status, dateApplied, location, notes } =
+      req.body;
     // Insert into mongoose
-    await Jobs.insertOne({ userId: credentials.id, role, company, type, status, dateApplied, location, notes });
+    await Jobs.insertOne({
+      userId: credentials.id,
+      role,
+      company,
+      type,
+      status,
+      dateApplied,
+      location,
+      notes,
+    });
     return res.status(201).json({ message: "Job inserted successfully" });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -75,6 +113,6 @@ router.delete("/:_id", async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
-})
+});
 
 module.exports = router;
