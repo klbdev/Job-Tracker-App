@@ -3,6 +3,7 @@ type Filters = {
   orderBy: "1" | "-1";
   employmentType?: "Full Time" | "Part Time" | "Internship" | "Contract";
   status?: "Applied" | "Interviewing" | "Accepted" | "Rejected";
+  timeframe: "allTime" | "last7d" | "last30d" | "followUp14d";
 };
 
 interface Props {
