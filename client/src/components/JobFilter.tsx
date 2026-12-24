@@ -104,7 +104,6 @@ function JobFilter({ onApplyFilters }: Props) {
                 type="radio"
                 name="timeframe"
                 value="last7d"
-                defaultChecked
               />
               Last 7 Days
             </label>
@@ -117,7 +116,6 @@ function JobFilter({ onApplyFilters }: Props) {
                 type="radio"
                 name="timeframe"
                 value="last30d"
-                defaultChecked
               />
               Last 30 Days
             </label>
@@ -130,7 +128,6 @@ function JobFilter({ onApplyFilters }: Props) {
                 type="radio"
                 name="timeframe"
                 value="followUp14d"
-                defaultChecked
               />
               Follow Up (14+ days)
             </label>
