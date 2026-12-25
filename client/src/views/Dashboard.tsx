@@ -11,18 +11,10 @@ function Dashboard() {
   const [filters, setFilters] = useState<Filters>({
     sortBy: "createdAt",
     orderBy: "1",
+    timeframe: "allTime",
   });
 
   let searchParams = new URLSearchParams(filters);
-  const emptyKeys: string[] = [];
-  searchParams.forEach((value, key) => {
-    if (value === "") {
-      emptyKeys.push(key);
-    }
-  });
-  for (const key of emptyKeys) {
-    searchParams.delete(key);
-  }
   const [jobsEntries, setJobsEntries] = useState<JobCardItem[]>([]);
   const navigate = useNavigate();
 
@@ -89,7 +81,7 @@ function Dashboard() {
             onDeleteJob={deleteJob}
           />
         </div>
-        <div className="m-2 p-3 card w-25" style={{ height: "430px" }}>
+        <div className="m-2 p-3 card w-25 align-self-start">
           <JobFilter onApplyFilters={setFilters} />
         </div>
       </section>

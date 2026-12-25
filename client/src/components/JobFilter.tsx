@@ -3,6 +3,7 @@ type Filters = {
   orderBy: "1" | "-1";
   employmentType?: "Full Time" | "Part Time" | "Internship" | "Contract";
   status?: "Applied" | "Interviewing" | "Accepted" | "Rejected";
+  timeframe: "allTime" | "last7d" | "last30d" | "followUp14d";
 };
 
 interface Props {
@@ -20,8 +21,9 @@ function JobFilter({ onApplyFilters }: Props) {
   };
   return (
     <>
+      {/* Sort by */}
       <form onSubmit={handleSubmit}>
-        <fieldset className="mb-3">
+        <fieldset className="mb-1">
           <legend>Sort by</legend>
           <select name="sortBy" className="form-select">
             <option value="createdAt">Date Created</option>
@@ -30,7 +32,8 @@ function JobFilter({ onApplyFilters }: Props) {
           </select>
         </fieldset>
 
-        <fieldset className="mb-3">
+        {/* Order by */}
+        <fieldset className="mb-1">
           <legend>Order</legend>
           <div className="form-check">
             <label className="form-check-label" htmlFor="oldestToNewest">
@@ -59,7 +62,8 @@ function JobFilter({ onApplyFilters }: Props) {
           </div>
         </fieldset>
 
-        <fieldset>
+        {/* Filters */}
+        <fieldset className="mb-1">
           <legend>Filters</legend>
           <select name="employmentType" className="form-select mb-2">
             <option value="">All Employment Types</option>
@@ -75,6 +79,59 @@ function JobFilter({ onApplyFilters }: Props) {
             <option value="Accepted">Accepted</option>
             <option value="Rejected">Rejected</option>
           </select>
+        </fieldset>
+
+        {/* Time Frame */}
+        <fieldset className="mb-1">
+          <legend>Time frame</legend>
+          <div className="form-check">
+            <label className="form-check-label small">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="timeframe"
+                value="allTime"
+                defaultChecked
+              />
+              All Time
+            </label>
+          </div>
+
+          <div className="form-check">
+            <label className="form-check-label small">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="timeframe"
+                value="last7d"
+              />
+              Last 7 Days
+            </label>
+          </div>
+
+          <div className="form-check">
+            <label className="form-check-label small">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="timeframe"
+                value="last30d"
+              />
+              Last 30 Days
+            </label>
+          </div>
+
+          <div className="form-check">
+            <label className="form-check-label small">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="timeframe"
+                value="followUp14d"
+              />
+              Follow Up (14+ days)
+            </label>
+          </div>
         </fieldset>
 
         <button className="btn btn-secondary">Apply</button>

@@ -26,7 +26,7 @@ function JobViewer({ jobsEntries, currentPage, onPageChange, onDeleteJob }: Prop
   return (
     <>
       <h2>My Jobs</h2>
-      <div className="mb-auto">{jobsEntries.length} results</div>
+      <div className="mb-2">{jobsEntries.length} results</div>
       {jobCardList}
       <Pagination
         pagesRequired={Math.ceil(totalEntries / entriesPerPage) || 1}
