@@ -4,11 +4,12 @@ const Jobs = require("../models/Jobs");
 const jwt = require("jsonwebtoken");
 
 // This helper function returns the date n days ago from today.
-const daysAgo = (n) => {
+const daysAgo = (n, endOfDay = false) => {
   const date = new Date();
   // date.setDate(): sets the day of the month
   // date.getDate(): gets the day of the month
   date.setDate(date.getDate() - n);
+  endOfDay ? date.setUTCHours(23, 59, 59, 999) : date.setUTCHours(0, 0, 0, 0);
   return date;
 };
 
@@ -44,7 +45,7 @@ router.get("/", async (req, res) => {
         findQuery.dateApplied = { $gte: daysAgo(30) };
         break;
       case "followUp14d":
-        findQuery.dateApplied = { $lte: daysAgo(14) };
+        findQuery.dateApplied = { $lte: daysAgo(14, true) };
         findQuery.status = "Applied";
         break;
       case "allTime":
