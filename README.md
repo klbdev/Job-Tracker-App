@@ -32,6 +32,8 @@ erDiagram
         string notes
         Date createdAt
         Date updatedAt
+        string location
+        Date dateApplied
     }
 
 ```
