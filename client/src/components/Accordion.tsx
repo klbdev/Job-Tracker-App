@@ -1,9 +1,27 @@
 interface Props {
   entryId: string;
-  children: React.ReactNode;
+  label: string;
+  children: string;
 }
 
-function Accordion({ entryId, children }: Props) {
+// Helper function to create clickable links
+function renderLinks(notes: string): (string | React.JSX.Element)[] | null {
+  if (!notes) return null;
+  const regex = /(https?:\/\/[^\s]+)/g;
+  // (): capturing group ensures that the link is not deleted like a normal separator
+  return notes.split(regex).map((part, idx) => {
+    if (part.startsWith("http://") || part.startsWith("https://")) {
+      return (
+        <a key={idx} href={part} target="_blank" rel="noopener noreferrer">
+          {part}
+        </a>
+      );
+    }
+    return part; // just return the string if its not a link
+  });
+}
+
+function Accordion({ entryId, label, children }: Props) {
   return (
     <>
       <div className="accordion" id="accordion">
@@ -17,12 +35,15 @@ function Accordion({ entryId, children }: Props) {
               aria-expanded="false"
               aria-controls={`accordion-${entryId}`}
             >
-              View Notes
+              {label}
             </button>
           </h2>
-          <div id={`accordion-${entryId}`} className="accordion-collapse collapse">
-            <pre className="accordion-body" style={{fontFamily: "inherit"}}>
-              {children}
+          <div
+            id={`accordion-${entryId}`}
+            className="accordion-collapse collapse"
+          >
+            <pre className="accordion-body" style={{ fontFamily: "inherit" }}>
+              {renderLinks(children)}
             </pre>
           </div>
         </div>

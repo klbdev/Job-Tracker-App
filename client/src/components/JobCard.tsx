@@ -40,7 +40,7 @@ function JobCard({ entry, onDeleteJob }: Props) {
             <span className="badge bg-light text-dark border">📅 Applied On: {new Date(entry.dateApplied).toLocaleDateString("en-GB")} </span>
             <span className="badge bg-light text-dark border">📍{entry?.location}</span>
           </div>
-          <Accordion entryId={entry._id}>{entry.notes}</Accordion>
+          <Accordion entryId={entry._id} label="View Notes">{entry.notes}</Accordion>
           <UpdateOffcanvas buttonLabel="Update" currentEntry={entry} />
           <button
             className="btn btn-danger mt-2 ms-2"
