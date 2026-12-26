@@ -1,9 +1,10 @@
 interface Props {
   entryId: string;
+  label: string;
   children: React.ReactNode;
 }
 
-function Accordion({ entryId, children }: Props) {
+function Accordion({ entryId, label, children }: Props) {
   return (
     <>
       <div className="accordion" id="accordion">
@@ -17,7 +18,7 @@ function Accordion({ entryId, children }: Props) {
               aria-expanded="false"
               aria-controls={`accordion-${entryId}`}
             >
-              View Notes
+              {label}
             </button>
           </h2>
           <div id={`accordion-${entryId}`} className="accordion-collapse collapse">
